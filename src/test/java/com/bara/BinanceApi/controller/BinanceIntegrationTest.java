@@ -1,10 +1,7 @@
 package com.bara.BinanceApi.controller;
-import static com.github.tomakehurst.wiremock.client.WireMock.*;
-import com.bara.BinanceApi.responseModel.ResponseModel;
-import com.bara.BinanceApi.service.BinanceServiceImpl;
-import com.github.tomakehurst.wiremock.WireMockServer;
-import com.github.tomakehurst.wiremock.client.WireMock;
-import org.junit.jupiter.api.BeforeEach;
+import com.bara.BinanceApi.model.ResponseModel;
+import com.bara.BinanceApi.service.BinanceService;
+
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -12,7 +9,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
-import static com.github.tomakehurst.wiremock.client.WireMock.*;
+
 import static org.mockito.BDDMockito.given;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
@@ -26,7 +23,7 @@ public class BinanceIntegrationTest {
     private MockMvc mockMvc;
 
     @MockBean
-    private BinanceServiceImpl binanceServiceImpl;
+    private BinanceService binanceServiceImpl;
 
 //    @BeforeEach
 //    public void setUp() {
