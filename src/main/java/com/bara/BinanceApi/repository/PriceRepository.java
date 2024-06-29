@@ -6,4 +6,5 @@ import org.springframework.stereotype.Repository;
 public interface PriceRepository extends  JpaRepository<PriceEntity,Long>{
 
     PriceEntity findTopByOrderByCreatedAtDesc();
+    PriceEntity findTopBySymbolOrderByCreatedAtDesc(String symbol);
 }
