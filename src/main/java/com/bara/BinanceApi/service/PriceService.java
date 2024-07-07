@@ -26,20 +26,23 @@ public class PriceService {
         return latestPrices;
     }
 
-
     public BigDecimal getPriceFromCache(String symbol) {
-        for (Map.Entry<String, BigDecimal> entry : latestPrices.entrySet()) {
-            if (entry.getKey().equals(symbol)) {
-                return entry.getValue();
-            }
-        }
-        return null;
+        return latestPrices.entrySet().stream()
+                .filter(entry -> entry.getKey().equals(symbol))
+                .map(Map.Entry::getValue)
+                .findFirst()
+                .orElse(null);
     }
 
+//
+//    public BigDecimal getPriceFromCache(String symbol) {
+//        for (Map.Entry<String, BigDecimal> entry : latestPrices.entrySet()) {
+//            if (entry.getKey().equals(symbol)) {
+//                return entry.getValue();
+//            }
+//        }
+//        return null;
+//    }
 
-    public CurrencyExchangeResponse getCurrencyPairPrice(String symbol1, String symbol2) {
-        BigDecimal price1 = getPriceFromCache(symbol1);
-        BigDecimal price2 = getPriceFromCache(symbol2);
-        return new CurrencyExchangeResponse(symbol1, new BigDecimal(String.valueOf(price1)), symbol2, new BigDecimal(String.valueOf(price2)));
-    }
+
 }

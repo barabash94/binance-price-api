@@ -12,6 +12,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 @Component
 public class MarketDataUpdater {
@@ -25,34 +26,43 @@ public class MarketDataUpdater {
     }
 
 
-    //    0. Co x min mam zapisywac dane z cache do bazy danych
-    //    1.co jest?
-    //    2.co bedzie?
-    //    3.jak to zrobic?
-    //      a) wyczyszcze pozostalosci refactoringu
-    //      b) pobrac dane cache
-    //      c) zapisuje dane w bazie danych postgr
-
-
     @Scheduled(fixedRate = 120000)
     @Transactional
     public void savePriceData() {
         Map<String, BigDecimal> latestCachePrices = priceService.getAllLatestPricesFromCache();
 
-        List<PriceEntity> entitiesToSave = new ArrayList<>();
-
-
-        for (Map.Entry<String, BigDecimal> entry : latestCachePrices.entrySet()) {
-            String symbol = entry.getKey();
-            BigDecimal price = entry.getValue();
-            PriceEntity priceEntity = new PriceEntity(symbol, price);
-            priceEntity.setCreatedAt(LocalDateTime.now());
-            entitiesToSave.add(priceEntity);
-        }
+        List<PriceEntity> entitiesToSave = latestCachePrices.entrySet().stream()
+                .map(entry -> {
+                    String symbol = entry.getKey();
+                    BigDecimal price = entry.getValue();
+                    PriceEntity priceEntity = new PriceEntity(symbol, price);
+                    priceEntity.setCreatedAt(LocalDateTime.now());
+                    return priceEntity;
+                })
+                .collect(Collectors.toList());
 
         priceRepository.saveAll(entitiesToSave);
     }
 }
+
+//         latestCachePrices.entrySet().stream()
+//                 .filter(entry -> entry.getKey() )
+
+
+
+//
+//        List<PriceEntity> entitiesToSave = new ArrayList<>();
+//        for (Map.Entry<String, BigDecimal> entry : latestCachePrices.entrySet()) {
+//            String symbol = entry.getKey();
+//            BigDecimal price = entry.getValue();
+//            PriceEntity priceEntity = new PriceEntity(symbol, price);
+//            priceEntity.setCreatedAt(LocalDateTime.now());
+//            entitiesToSave.add(priceEntity);
+//        }
+//
+//        priceRepository.saveAll(entitiesToSave);
+//    }
+
 
 
 
