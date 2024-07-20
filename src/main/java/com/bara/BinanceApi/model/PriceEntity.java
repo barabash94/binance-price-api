@@ -25,12 +25,16 @@ public class PriceEntity {
     @Column(name = "created_at", nullable = false)
     private LocalDateTime createdAt;
 
+    @Column(nullable = false)
+    private String source;
+
     public PriceEntity() {
     }
 
-    public PriceEntity(String symbol, BigDecimal value) {
+    public PriceEntity(String symbol, BigDecimal value, String source) {
         this.symbol = symbol;
         this.value = value;
+        this.source = source;
     }
 }
 

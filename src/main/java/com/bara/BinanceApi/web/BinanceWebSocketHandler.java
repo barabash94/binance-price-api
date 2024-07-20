@@ -41,6 +41,7 @@ public class BinanceWebSocketHandler extends TextWebSocketHandler {
             if (jsonNode.has("p") && jsonNode.has("s")) {
                 String price = jsonNode.get("p").asText();
                 String symbol = jsonNode.get("s").asText();
+                String source="BINANCE";
                 priceService.updateCachePrice(new BigDecimal(price),symbol);
                 log.info("Received Price: " + price + ", Symbol: " + symbol);
             }

@@ -34,15 +34,4 @@ public class PriceService {
                 .orElse(null);
     }
 
-//
-//    public BigDecimal getPriceFromCache(String symbol) {
-//        for (Map.Entry<String, BigDecimal> entry : latestPrices.entrySet()) {
-//            if (entry.getKey().equals(symbol)) {
-//                return entry.getValue();
-//            }
-//        }
-//        return null;
-//    }
-
-
 }

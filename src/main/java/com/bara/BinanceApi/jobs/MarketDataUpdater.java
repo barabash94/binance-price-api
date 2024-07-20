@@ -35,7 +35,8 @@ public class MarketDataUpdater {
                 .map(entry -> {
                     String symbol = entry.getKey();
                     BigDecimal price = entry.getValue();
-                    PriceEntity priceEntity = new PriceEntity(symbol, price);
+                    String source = "BINANCE";
+                    PriceEntity priceEntity = new PriceEntity(symbol, price,source);
                     priceEntity.setCreatedAt(LocalDateTime.now());
                     return priceEntity;
                 })
@@ -44,24 +45,6 @@ public class MarketDataUpdater {
         priceRepository.saveAll(entitiesToSave);
     }
 }
-
-//         latestCachePrices.entrySet().stream()
-//                 .filter(entry -> entry.getKey() )
-
-
-
-//
-//        List<PriceEntity> entitiesToSave = new ArrayList<>();
-//        for (Map.Entry<String, BigDecimal> entry : latestCachePrices.entrySet()) {
-//            String symbol = entry.getKey();
-//            BigDecimal price = entry.getValue();
-//            PriceEntity priceEntity = new PriceEntity(symbol, price);
-//            priceEntity.setCreatedAt(LocalDateTime.now());
-//            entitiesToSave.add(priceEntity);
-//        }
-//
-//        priceRepository.saveAll(entitiesToSave);
-//    }
 
 
 

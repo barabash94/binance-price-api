@@ -50,6 +50,7 @@ dependencies {
 	testImplementation 'com.github.tomakehurst:wiremock-jre8:2.27.2'
 	testImplementation 'org.springframework.cloud:spring-cloud-starter-contract-stub-runner:3.1.6'
 	implementation 'org.slf4j:slf4j-api:2.1.0-alpha1'
+	testImplementation 'com.h2database:h2'
 
 }
 
