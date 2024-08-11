@@ -1,5 +1,6 @@
 package com.bara.BinanceApi.web;
 
+import com.bara.BinanceApi.model.BinanceMapping;
 import lombok.extern.slf4j.Slf4j;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -40,8 +41,7 @@ public class BinanceWebSocketHandler extends TextWebSocketHandler {
             JsonNode jsonNode = objectMapper.readTree(message.getPayload());
             if (jsonNode.has("p") && jsonNode.has("s")) {
                 String price = jsonNode.get("p").asText();
-                String symbol = jsonNode.get("s").asText();
-                String source="BINANCE";
+                String symbol = BinanceMapping.getSymbol(jsonNode.get("s").asText());
                 priceService.updateCachePrice(new BigDecimal(price),symbol);
                 log.info("Received Price: " + price + ", Symbol: " + symbol);
             }
@@ -50,7 +50,7 @@ public class BinanceWebSocketHandler extends TextWebSocketHandler {
 
         @PostConstruct
         public void startWebSocket() {
-            List<String> cryptocurrencyPairs = Arrays.asList("btcusdt", "ethusdt");
+            List<String> cryptocurrencyPairs = Arrays.asList("btcusdt","ethusdt","solusdt");
 
             for (String symbol : cryptocurrencyPairs) {
                 URI uri = URI.create("wss://stream.binance.com:9443/ws/" + symbol + "@trade");

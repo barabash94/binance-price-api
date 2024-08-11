@@ -26,7 +26,7 @@ public class MarketDataUpdater {
     }
 
 
-    @Scheduled(fixedRate = 120000)
+    @Scheduled(fixedRate = 10000)
     @Transactional
     public void savePriceData() {
         Map<String, BigDecimal> latestCachePrices = priceService.getAllLatestPricesFromCache();
@@ -35,9 +35,7 @@ public class MarketDataUpdater {
                 .map(entry -> {
                     String symbol = entry.getKey();
                     BigDecimal price = entry.getValue();
-                    String source = "BINANCE";
-                    PriceEntity priceEntity = new PriceEntity(symbol, price,source);
-                    priceEntity.setCreatedAt(LocalDateTime.now());
+                    PriceEntity priceEntity = new PriceEntity(symbol, price);
                     return priceEntity;
                 })
                 .collect(Collectors.toList());

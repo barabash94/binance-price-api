@@ -7,34 +7,37 @@ import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.UUID;
+
 @Data
 @Entity
-@Table(name = "price")
+@Table(name = "prices")
 public class PriceEntity {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    private UUID id;
 
-    @Column(nullable = false)
+    @Column
     private String symbol;
 
-    @Column(nullable = false)
-    private BigDecimal value;
+    @Column
+    private BigDecimal price;
 
-    @Column(name = "created_at", nullable = false)
+    @Column(name = "created_at")
     private LocalDateTime createdAt;
 
-    @Column(nullable = false)
+    @Column
     private String source;
 
     public PriceEntity() {
     }
 
-    public PriceEntity(String symbol, BigDecimal value, String source) {
+    public PriceEntity(String symbol, BigDecimal price) {
         this.symbol = symbol;
-        this.value = value;
-        this.source = source;
+        this.price = price;
+        this.createdAt = LocalDateTime.now();
+        this.source = "BINANCE";
     }
 }
 

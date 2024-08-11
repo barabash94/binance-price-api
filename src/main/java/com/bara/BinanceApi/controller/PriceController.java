@@ -25,7 +25,6 @@ public class PriceController {
     }
 
 
-
     @GetMapping("/price/{symbol}")
     public ResponseEntity<CurrencyExchangeResponse> getLatestPrice(@PathVariable String symbol) {
         BigDecimal price = priceService.getPriceFromCache(symbol);

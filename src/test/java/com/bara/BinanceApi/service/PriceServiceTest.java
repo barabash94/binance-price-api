@@ -74,7 +74,6 @@ class PriceServiceTest {
         assertEquals(price, retrievedPrice);
     }
 
-
 }
 
 

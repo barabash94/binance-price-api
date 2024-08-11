@@ -20,30 +20,28 @@ import static org.mockito.Mockito.*;
 
 class MarketDataUpdaterTest {
 
-    private final PriceService priceServiceMock=mock(PriceService.class);
+    private final PriceService priceServiceMock = mock(PriceService.class);
 
-    private final PriceRepository priceRepositoryMock=mock(PriceRepository.class);
+    private final PriceRepository priceRepositoryMock = mock(PriceRepository.class);
 
-    private final MarketDataUpdater marketDataUpdater= new MarketDataUpdater(priceRepositoryMock,priceServiceMock);
-
-
+    private final MarketDataUpdater marketDataUpdater = new MarketDataUpdater(priceRepositoryMock, priceServiceMock);
 
 
     @Test
     void should_save_price_data() {
-            // Given
-            Map<String, BigDecimal> latestCachePrices = new HashMap<>();
-            latestCachePrices.put("BTCUSDT", new BigDecimal("60000.00"));
+        // Given
+        Map<String, BigDecimal> latestCachePrices = new HashMap<>();
+        latestCachePrices.put("BTCUSDT", new BigDecimal("60000.00"));
 
-            when(priceServiceMock.getAllLatestPricesFromCache()).thenReturn(latestCachePrices);
+        when(priceServiceMock.getAllLatestPricesFromCache()).thenReturn(latestCachePrices);
 
-            // When
-            marketDataUpdater.savePriceData();
+        // When
+        marketDataUpdater.savePriceData();
 
-            // Then
-            verify(priceServiceMock, times(1)).getAllLatestPricesFromCache();
-            verify(priceRepositoryMock, times(1)).saveAll(anyList());
-        }
+        // Then
+        verify(priceServiceMock, times(1)).getAllLatestPricesFromCache();
+        verify(priceRepositoryMock, times(1)).saveAll(anyList());
     }
+}
 
 
