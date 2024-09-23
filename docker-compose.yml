@@ -6,24 +6,25 @@ services:
       context: .
     image: binance_api
     ports:
-      - "9090:9090"
+      - "9095:9090"
     environment:
-      SPRING_DATASOURCE_URL: jdbc:postgresql://host.docker.internal:5432/binance
+      SPRING_DATASOURCE_URL: jdbc:postgresql://host.docker.internal:5632/binance
       SPRING_DATASOURCE_USERNAME: postgres
       SPRING_DATASOURCE_PASSWORD: barabash
     depends_on:
-      - postgres
+      - binance_db
     networks:
       - app-network
 
-  postgres:
+  binance_db:
     image: postgres:latest
+    container_name: binance_db
     environment:
       POSTGRES_DB: binance
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: barabash
     ports:
-      - "5432:5432"
+      - "5632:5432"
     volumes:
       - postgres-db-volume:/var/lib/postgresql/data
       - ./init.sql:/docker-entrypoint-initdb.d/init.sql
