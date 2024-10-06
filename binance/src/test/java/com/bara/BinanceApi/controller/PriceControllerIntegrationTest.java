@@ -21,7 +21,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 
 
 @SpringBootTest(classes = BinanceApiApplication.class,webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
-@ActiveProfiles("local")
+@ActiveProfiles("test")
 public class PriceControllerIntegrationTest {
 
     @LocalServerPort
