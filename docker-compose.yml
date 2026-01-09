@@ -8,9 +8,9 @@ services:
     ports:
       - "9095:9090"
     environment:
-      SPRING_DATASOURCE_URL: jdbc:postgresql://host.docker.internal:5632/binance
-      SPRING_DATASOURCE_USERNAME: postgres
-      SPRING_DATASOURCE_PASSWORD: barabash
+      SPRING_DATASOURCE_URL:  ${SPRING_DATASOURCE_URL}
+      SPRING_DATASOURCE_USERNAME:  ${SPRING_DATASOURCE_USERNAME}
+      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD}
     depends_on:
       - binance_db
     networks:
@@ -21,8 +21,8 @@ services:
     container_name: binance_db
     environment:
       POSTGRES_DB: binance
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: barabash
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     ports:
       - "5632:5432"
     volumes:
